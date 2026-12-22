@@ -1,0 +1,67 @@
+{
+  "name": "@lyagren/dsh-lessons",
+  "version": "0.2.0",
+  "description": "Captures tool failures, recalls approved lessons, and opens a dedicated Lessons page for review, incidents, and cleanup.",
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Lyagren",
+    "url": "https://github.com/Lyagren"
+  },
+  "homepage": "https://github.com/Lyagren/dsh-lessons#readme",
+  "bugs": {
+    "url": "https://github.com/Lyagren/dsh-lessons/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lyagren/dsh-lessons.git"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "lessons",
+    "agent-memory",
+    "debugging"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "index.js",
+    "client.js",
+    "src",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  }
+}

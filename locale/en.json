@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Lessons",
+    "description": "Gives your agent durable, local memory for tool failures and verified fixes. Matching approved fixes attach directly to failing tool results, and recurring issues quietly prompt the agent to record a reusable lesson.",
+    "detail": "docs/DETAIL.md"
+  }
+}

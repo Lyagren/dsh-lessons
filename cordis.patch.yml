@@ -1,0 +1,4 @@
+- insert:
+    - id: lessons
+      name: '@lyagren/dsh-lessons'
+      config: {}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Open Lessons with a bandage">
+  <rect width="64" height="64" rx="14" fill="#e8f1ee"/>
+  <path d="M14 15c0-2.2 1.8-4 4-4h29c2.2 0 4 1.8 4 4v36c0 2.2-1.8 4-4 4H18c-2.2 0-4-1.8-4-4V15z" fill="#2f6f64"/>
+  <path d="M20 11h6v44h-6c-3.3 0-6-1.8-6-4V15c0-2.2 2.7-4 6-4z" fill="#1f4f48"/>
+  <path d="M31 20h14M31 27h11M31 44h14M31 50h9" stroke="#f7fbfa" stroke-width="2.6" stroke-linecap="round"/>
+  <g transform="rotate(-38 38 36)">
+    <rect x="27" y="30" width="22" height="11" rx="5.5" fill="#f6c177" stroke="#9a5b13" stroke-width="1.4"/>
+    <rect x="34.5" y="31.4" width="7" height="8.2" rx="1.6" fill="#fff4df"/>
+    <circle cx="36.2" cy="34.2" r="0.9" fill="#9a5b13"/>
+    <circle cx="39.8" cy="37.8" r="0.9" fill="#9a5b13"/>
+  </g>
+</svg>
