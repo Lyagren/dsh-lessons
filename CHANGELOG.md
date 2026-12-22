@@ -13,7 +13,7 @@ Initial release of Lessons.
 - A generated `Lessons.md` human-readable view that rebuilds from structured lessons at startup and after changes.
 - Candidate lessons, human approval, linked revisions, and protection against duplicate verified entries.
 - Repetition- and cross-session checkpoint gating, acknowledgment through recorded call IDs and fingerprints, and repeated-after-recall detection.
-- Public scoped package identity `@lyagren/dsh-lessons`, with a public npm publish configuration and GitHub-source installation documented for the `web` profile.
+- Scoped package identity `@yimingng/dsh-lessons`, with public npm, GitHub-source, and local-checkout installation documented for the `web` profile.
 - `lessons_search` and `lessons_record` agent tools with structured results and input validation.
 - `/lessons`, `/lessons-review`, and `/lessons-prune` commands.
 - A browser-based Lessons page for review, editing, incident inspection, and cleanup previews.

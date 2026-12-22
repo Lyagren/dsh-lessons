@@ -38,17 +38,21 @@ Only Windows with the `web` profile has been tested; other OSes and profiles rel
 
 ## Installation
 
-With a DSH CLI that supports `dsh plugin`, run:
+With a DSH CLI that supports `dsh plugin`, install from npm:
+
+```sh
+dsh plugin --profile web add @yimingng/dsh-lessons
+```
+
+To install directly from GitHub instead, run:
 
 ```sh
 dsh plugin --profile web add github:Lyagren/dsh-lessons
 ```
 
-This installs from GitHub; no npm package is required. Restart an already-running DSH Web instance after installation, then confirm that Lessons appears in the sidebar.
+Restart an already-running DSH Web instance after installation, then confirm that Lessons appears in the sidebar.
 
 To use a local checkout instead, clone this repository, open Plugins in DSH, and add the `dsh-lessons` directory. It contains `package.json` and `cordis.patch.yml`. Confirm that Lessons is enabled and appears in the sidebar.
-
-Not yet published to npm (planned scoped name: `@lyagren/dsh-lessons`); install from GitHub or a local checkout for now.
 
 The plugin stores its runtime data outside the repository. Updating, reinstalling, or removing the plugin does not delete existing lessons.
 

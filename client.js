@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 window.__ModuleLoader__.load({
-  id: '@lyagren/dsh-lessons',
+  id: '@yimingng/dsh-lessons',
   factory(require) {
     const React = require('react')
     const h = React.createElement

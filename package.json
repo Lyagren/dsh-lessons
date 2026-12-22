@@ -1,5 +1,5 @@
 {
-  "name": "@lyagren/dsh-lessons",
+  "name": "@yimingng/dsh-lessons",
   "version": "0.2.0",
   "description": "Captures tool failures, recalls approved lessons, and opens a dedicated Lessons page for review, incidents, and cleanup.",
   "publishConfig": {

@@ -1,6 +1,6 @@
 # Lessons
 
-Lessons is the DSH plugin package `@lyagren/dsh-lessons` in the `dsh-lessons` repository. It gives DSH durable, local memory for tool failures and verified fixes. It captures bounded incidents, recalls approved lessons when a matching error recurs, and gives the agent a checkpoint to record a reusable bug report. The implementation includes candidate approval with safe ID allocation, approved-recall telemetry, a quiet repeated/cross-session checkpoint gate with durable-attempt acknowledgment and incident coverage rules, zero-loss archival, lazy cold reads, candidate restoration, explicit tiered cleanup, and a generated archive footer.
+Lessons is the DSH plugin package `@yimingng/dsh-lessons` in the `dsh-lessons` repository. It gives DSH durable, local memory for tool failures and verified fixes. It captures bounded incidents, recalls approved lessons when a matching error recurs, and gives the agent a checkpoint to record a reusable bug report. The implementation includes candidate approval with safe ID allocation, approved-recall telemetry, a quiet repeated/cross-session checkpoint gate with durable-attempt acknowledgment and incident coverage rules, zero-loss archival, lazy cold reads, candidate restoration, explicit tiered cleanup, and a generated archive footer.
 
 The plugin never modifies the system prompt: recall hints are attached to the failing tool result and checkpoints are steered at turn stop. Everything uses `schemaVersion: 1` flat files under the default `%DSH_HOME%\lessons` store directory with zero third-party dependencies.
 
@@ -76,7 +76,7 @@ Cleanup with no eligible entries says `Nothing to clean (dry run).` in preview m
 
 ## Web UI
 
-The package ships a zero-build browser half in `client.js`, declared by `package.json` `exports["./client"]`, `files`, and `dsh.client` (`platform: "web"`, `immediately: true`, and `inject` for `@deepseek-ai/dsh-client-locale`, `@deepseek-ai/dsh-client-ui-sidebar`, and `@deepseek-ai/dsh-client-ui-layout`). The file has no third-party dependencies and registers through `window.__ModuleLoader__.load({ id: '@lyagren/dsh-lessons', factory(require) { ... } })`; its only module request is the browser-provided `react`, and it renders with `React.createElement` using native HTML elements and theme tokens only.
+The package ships a zero-build browser half in `client.js`, declared by `package.json` `exports["./client"]`, `files`, and `dsh.client` (`platform: "web"`, `immediately: true`, and `inject` for `@deepseek-ai/dsh-client-locale`, `@deepseek-ai/dsh-client-ui-sidebar`, and `@deepseek-ai/dsh-client-ui-layout`). The file has no third-party dependencies and registers through `window.__ModuleLoader__.load({ id: '@yimingng/dsh-lessons', factory(require) { ... } })`; its only module request is the browser-provided `react`, and it renders with `React.createElement` using native HTML elements and theme tokens only.
 
 The page uses DSH's preferred global-panel extension path, not a right-sidebar tab:
 
@@ -189,4 +189,4 @@ The installed `lessons` skill tells the model never to read generated or structu
 
 ## Package and directory naming
 
-The npm package name is `@lyagren/dsh-lessons`, which is also the bundle patch's loader name and the browser module id. The bundle row id, exported host plugin name, and UI panel id are `lessons`; the repository directory is `dsh-lessons`. The tools are `lessons_search` and `lessons_record`, and the slash commands are `/lessons`, `/lessons-review`, and `/lessons-prune`. Install from source with `dsh plugin --profile web add github:Lyagren/dsh-lessons`, or add a local checkout through **Plugins**.
+The npm package name is `@yimingng/dsh-lessons`, which is also the bundle patch's loader name and the browser module id. The bundle row id, exported host plugin name, and UI panel id are `lessons`; the repository directory is `dsh-lessons`. The tools are `lessons_search` and `lessons_record`, and the slash commands are `/lessons`, `/lessons-review`, and `/lessons-prune`. Install from npm with `dsh plugin --profile web add @yimingng/dsh-lessons`, from source with `dsh plugin --profile web add github:Lyagren/dsh-lessons`, or add a local checkout through **Plugins**.
