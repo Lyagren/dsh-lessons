@@ -1,6 +1,6 @@
 {
   "name": "@yimingng/dsh-lessons",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Captures tool failures, recalls approved lessons, and opens a dedicated Lessons page for review, incidents, and cleanup.",
   "publishConfig": {
     "access": "public"
@@ -48,7 +48,7 @@
     "icon.svg"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {

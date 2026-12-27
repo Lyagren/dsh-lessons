@@ -2,6 +2,15 @@
 
 All notable changes to Lessons are documented in this file.
 
+## [0.3.0] - 2026-12-27
+
+Compatibility update for DeepSeek Harness 0.4.
+
+### Changed
+
+- Raised `engines.dsh` from `^0.3.0-rc.4` to `^0.4.0-rc.1`. Lessons now requires DSH 0.4.0-rc.1 and no longer loads on DSH 0.3.x.
+- Verified the Host tools, commands, event hooks, working directory lookup, RPC route, and Web client slot registrations against the DSH 0.4.0-rc.1 APIs.
+
 ## [0.2.0] - 2026-12-22
 
 Initial release of Lessons.

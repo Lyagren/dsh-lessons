@@ -17,7 +17,7 @@ Lessons（经验教训）是 DeepSeek Harness（DSH）的一个零依赖插件�
 | Signal | Details |
 | --- | --- |
 | Supported profile | `web` |
-| DSH compatibility | `^0.3.0-rc.4`; tested on DSH `0.3.0-rc.4` on Windows |
+| DSH compatibility | `^0.4.0-rc.1`; tested on DSH `0.4.0-rc.1` on Windows |
 | Runtime | Uses the Node runtime bundled with DSH. No third-party packages, native addons, build step, or install script. |
 | Permissions | Registers agent tools and slash commands, observes tool calls made directly by an agent and their results, reads and writes its configured local data directory, and adds a local Lessons page and RPC endpoint (`/api/lessons/rpc`). |
 | Network and external services | None. The plugin contacts no external services and has no analytics or remote telemetry. Its browser page requests only `/api/lessons/rpc` from the same DSH origin. |
@@ -29,7 +29,7 @@ Lessons（经验教训）是 DeepSeek Harness（DSH）的一个零依赖插件�
 | 项目 | 详情 |
 | --- | --- |
 | 支持的配置档案 | `web` |
-| DSH 兼容性 | `^0.3.0-rc.4`；已在 Windows 上使用 DSH `0.3.0-rc.4` 测试 |
+| DSH 兼容性 | `^0.4.0-rc.1`；已在 Windows 上使用 DSH `0.4.0-rc.1` 测试 |
 | 运行时 | 使用 DSH 自带的 Node 运行时。无第三方包、原生附加组件、构建步骤或安装脚本。 |
 | 权限 | 注册智能体工具和斜杠命令；观察智能体直接发起的工具调用及其结果；读写配置的本地数据目录；并添加本地 Lessons 页面和 RPC 端点（`/api/lessons/rpc`）。 |
 | 网络与外部服务 | 无。插件不联系任何外部服务，也不含分析统计或远程遥测。其浏览器页面仅向同一 DSH 源（origin）请求 `/api/lessons/rpc`。 |
@@ -80,19 +80,19 @@ Measured with the same model and the same prompt task (`Run dotnet test MyProjec
 
 ## Requirements and Compatibility
 
-- DSH `^0.3.0-rc.4`. Tested on DSH `0.3.0-rc.4` on Windows.
+- DSH `^0.4.0-rc.1`. Tested on DSH `0.4.0-rc.1` on Windows.
 - The `web` profile provides DSH's Web client and the Lessons page. The agent tools and slash commands register independently of the browser RPC route.
 - DSH supplies the Node runtime, and its Web client provides `react`.
 
-Only Windows with the `web` profile has been tested; other OSes and profiles rely on Node built-ins and standard browser APIs but are unverified.
+Only Windows has been tested; other OSes rely on Node built-ins and standard browser APIs but are unverified.
 
 ## 环境要求与兼容性
 
-- DSH `^0.3.0-rc.4`。已在 Windows 上使用 DSH `0.3.0-rc.4` 测试。
+- DSH `^0.4.0-rc.1`。已在 Windows 上使用 DSH `0.4.0-rc.1` 测试。
 - `web` 配置档案提供 DSH 的 Web 客户端和 Lessons 页面。智能体工具与斜杠命令的注册独立于浏览器 RPC 路由。
 - DSH 提供 Node 运行时，其 Web 客户端提供 `react`。
 
-目前仅在 Windows 上使用 `web` 配置档案进行了测试；其他操作系统和配置档案依赖 Node 内置模块及标准浏览器 API，但尚未验证。
+目前仅在 Windows 上进行了测试；其他操作系统依赖 Node 内置模块及标准浏览器 API，但尚未验证。
 
 ## Installation
 
