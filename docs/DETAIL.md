@@ -1,6 +1,6 @@
 # Lessons
 
-Lessons (`lessons`) is a zero-dependency DSH plugin that records failures from tool calls and recalls approved guidance when matching failures occur. It stores lesson data locally.
+Lessons (`lessons`) is a DSH plugin that records failures from tool calls and recalls approved guidance when matching failures occur. It stores lesson data locally. Its only library dependency is the Schemastery schema package that DSH provides.
 
 Lessons is reactive in its current form. It runs in response to DSH events, plugin startup, and commands or UI actions you invoke. It has no polling loop or scheduler and does not run as a background agent.
 
@@ -11,6 +11,7 @@ Lessons is reactive in its current form. It runs in response to DSH events, plug
 - When a directly invoked tool call fails and recall is enabled, Lessons can attach guidance from a matching approved lesson to that tool result as a `[Lessons]` notice. Unapproved candidates are used only when `showCandidates` is enabled, and then as hypotheses. Guidance includes the lesson ID, likely cause, fix, next steps, and prevention rules when present.
 - At turn stop, with capture and checkpoints enabled, Lessons can send the agent one steering notice to review failures and record a reusable lesson. The notice requires unacknowledged repetition in the turn, recurrence across sessions, or a repeat after a recalled lesson was already delivered.
 - Lessons does not edit the system prompt.
+- When DSH's Plugins page is available, a Lessons settings page appears under the Lessons bundle's **Settings** tab (**Plugins → Lessons → Settings**). Capture, recall, checkpoint, recall-limit, cleanup-threshold, and excluded-tool options apply immediately; `dataDir` remains a startup-only profile setting.
 
 ## Usage
 

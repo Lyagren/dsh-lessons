@@ -1,12 +1,12 @@
 # Lessons
 
-Lessons is a zero-dependency plugin for DeepSeek Harness (DSH) that records failures from tool calls and recalls approved guidance when matching failures occur. It stores its lesson data locally.
+Lessons is a plugin for DeepSeek Harness (DSH) that records failures from tool calls and recalls approved guidance when matching failures occur. It stores its lesson data locally. Its only library dependency is the Schemastery config schema package provided by DSH; there is no build step or install script.
 
 Lessons is reactive in its current form. It runs in response to DSH events, plugin startup, and commands or UI actions you invoke. It does not poll, schedule work, or run as a background agent.
 
 Catalog category: Memory & Context, Long-term memory (`memory`).
 
-Lessons（经验教训）是 DeepSeek Harness（DSH）的一个零依赖插件，用于记录工具调用中的失败，并在出现匹配的失败时召回已批准的指导。它的经验数据存储在本地。
+Lessons（经验教训）是 DeepSeek Harness（DSH）的一个插件，用于记录工具调用中的失败，并在出现匹配的失败时召回已批准的指导。它的经验数据存储在本地。唯一的库依赖是 DSH 提供的 Schemastery 配置模式包；无需构建步骤或安装脚本。
 
 目前，Lessons 采用响应式运行方式。它会响应 DSH 事件、插件启动，以及你主动调用的命令或界面操作。它不会轮询、安排任务，也不会作为后台智能体运行。
 
@@ -18,7 +18,7 @@ Lessons（经验教训）是 DeepSeek Harness（DSH）的一个零依赖插件�
 | --- | --- |
 | Supported profile | `web` |
 | DSH compatibility | `^0.4.0-rc.1`; tested on DSH `0.4.0-rc.1` on Windows |
-| Runtime | Uses the Node runtime bundled with DSH. No third-party packages, native addons, build step, or install script. |
+| Runtime | Uses the Node runtime bundled with DSH. Its only library dependency is the DSH-provided Schemastery config schema package (`^3.21.0`); no native addons, build step, or install script. |
 | Permissions | Registers agent tools and slash commands, observes tool calls made directly by an agent and their results, reads and writes its configured local data directory, and adds a local Lessons page and RPC endpoint (`/api/lessons/rpc`). |
 | Network and external services | None. The plugin contacts no external services and has no analytics or remote telemetry. Its browser page requests only `/api/lessons/rpc` from the same DSH origin. |
 | Data location | `%DSH_HOME%/lessons`, or `~/.dsh/lessons` when `DSH_HOME` is unset. Plain local files; configurable with `dataDir`. |
@@ -30,7 +30,7 @@ Lessons（经验教训）是 DeepSeek Harness（DSH）的一个零依赖插件�
 | --- | --- |
 | 支持的配置档案 | `web` |
 | DSH 兼容性 | `^0.4.0-rc.1`；已在 Windows 上使用 DSH `0.4.0-rc.1` 测试 |
-| 运行时 | 使用 DSH 自带的 Node 运行时。无第三方包、原生附加组件、构建步骤或安装脚本。 |
+| 运行时 | 使用 DSH 自带的 Node 运行时。唯一的库依赖是 DSH 提供的 Schemastery 配置模式包（`^3.21.0`）；无原生附加组件、构建步骤或安装脚本。 |
 | 权限 | 注册智能体工具和斜杠命令；观察智能体直接发起的工具调用及其结果；读写配置的本地数据目录；并添加本地 Lessons 页面和 RPC 端点（`/api/lessons/rpc`）。 |
 | 网络与外部服务 | 无。插件不联系任何外部服务，也不含分析统计或远程遥测。其浏览器页面仅向同一 DSH 源（origin）请求 `/api/lessons/rpc`。 |
 | 数据位置 | `%DSH_HOME%/lessons`；未设置 `DSH_HOME` 时为 `~/.dsh/lessons`。纯本地文件，可通过 `dataDir` 配置。 |
@@ -43,6 +43,7 @@ Lessons（经验教训）是 DeepSeek Harness（DSH）的一个零依赖插件�
 - When a directly invoked tool call fails and recall is enabled, Lessons matches the failure against stored lessons and can attach guidance to that tool result. By default, only approved lessons are attached. Unapproved candidates are used only when `showCandidates` is enabled, and then as hypotheses.
 - At turn stop, with capture and checkpoints enabled, Lessons can send the agent one steering notice asking it to review failures and record a reusable lesson. This happens only when the configured repetition, cross-session, or repeated-after-recall conditions are met.
 - The agent tools, slash commands, and Lessons page act only when the agent or you invoke them. Cleanup never runs automatically.
+- When DSH's Plugins page is available, Lessons registers its settings page under the Lessons bundle's **Settings** tab (**Plugins → Lessons → Settings**). It edits the live options listed under Configuration; `dataDir` stays a startup-only field in the profile configuration. It is not added as a section in the main Settings dialog.
 
 Lessons does not edit the system prompt. Recall guidance is added to a failing tool result, and checkpoint notices are sent through DSH's turn-stopping mechanism.
 
@@ -53,6 +54,7 @@ Lessons does not edit the system prompt. Recall guidance is added to a failing t
 - 当智能体直接调用的工具失败且召回已启用时，Lessons 会把失败与已存储的经验进行匹配，并可将指导附加到该工具结果中。默认只附加已批准的经验。未批准的候选经验仅在启用 `showCandidates` 时使用，并且此时只作为假设。
 - 在回合停止时，如果捕获和检查点已启用，Lessons 可以向智能体发送一条引导通知，请其审查失败并记录一条可复用的经验。仅当满足所配置的重复出现、跨会话出现或召回后再次出现的条件时，才会发送。
 - 智能体工具、斜杠命令和 Lessons 页面仅在你或智能体调用它们时才执行操作。清理从不自动运行。
+- 当 DSH 的插件页可用时，Lessons 会在**插件**页的 Lessons 条目的**设置**标签页中注册设置页面（**插件 → Lessons → 设置**）。该页面可编辑下方配置中的实时选项；`dataDir` 仍是配置档案中的启动字段。该页面不会作为分区出现在主“设置”对话框中。
 
 Lessons 不会修改系统提示词。召回指导会添加到失败的工具结果中，检查点通知则通过 DSH 的回合停止机制发送。
 
@@ -83,6 +85,7 @@ Measured with the same model and the same prompt task (`Run dotnet test MyProjec
 - DSH `^0.4.0-rc.1`. Tested on DSH `0.4.0-rc.1` on Windows.
 - The `web` profile provides DSH's Web client and the Lessons page. The agent tools and slash commands register independently of the browser RPC route.
 - DSH supplies the Node runtime, and its Web client provides `react`.
+- The settings page uses DSH's bundled `@deepseek-ai/schemastery` (`^3.21.0`), declared as an optional peer dependency. The plugin still runs without the optional DSH settings service; the settings page is then simply absent.
 
 Only Windows has been tested; other OSes rely on Node built-ins and standard browser APIs but are unverified.
 
@@ -91,6 +94,7 @@ Only Windows has been tested; other OSes rely on Node built-ins and standard bro
 - DSH `^0.4.0-rc.1`。已在 Windows 上使用 DSH `0.4.0-rc.1` 测试。
 - `web` 配置档案提供 DSH 的 Web 客户端和 Lessons 页面。智能体工具与斜杠命令的注册独立于浏览器 RPC 路由。
 - DSH 提供 Node 运行时，其 Web 客户端提供 `react`。
+- 设置页面使用 DSH 自带的 `@deepseek-ai/schemastery`（`^3.21.0`），它被声明为可选对等依赖。插件在缺少可选 DSH 设置服务时仍可运行，只是不会显示设置页面。
 
 目前仅在 Windows 上进行了测试；其他操作系统依赖 Node 内置模块及标准浏览器 API，但尚未验证。
 
@@ -190,6 +194,8 @@ Open Lessons in the sidebar to see summary counts, filter by status or scope, se
 
 All settings are optional fields on the `lessons` plugin row. The defaults are suitable for normal use. Unknown settings are rejected.
 
+All fields except `dataDir` are live-editable from the settings page in DSH 0.4: open **Plugins → Lessons → Settings**. Saving writes the changed fields to the active profile's Cordis patch and applies them on the next tool call without reloading the plugin. `dataDir` is read once at startup and stays in the raw profile configuration.
+
 | Setting | Default | Description |
 | --- | --- | --- |
 | `dataDir` | `%DSH_HOME%/lessons` (`~/.dsh/lessons` when `DSH_HOME` is unset) | Directory for lesson entries, incidents, local counters, archives, and the generated `Lessons.md` view. |
@@ -201,7 +207,7 @@ All settings are optional fields on the `lessons` plugin row. The defaults are s
 | `maxRecallChars` | `1200` | Maximum total size of attached recall guidance. |
 | `recallMaxActualChars` | `240` | Maximum characters kept from the previously observed error excerpt in a hint. Set to `0` to omit it. |
 | `excludeTools` | `[]` | Tool-name patterns excluded from capture and recall. `*` is supported. Tools beginning with `lessons_` are always excluded. |
-| `checkpointMinOccurrences` | `2` | Number of matching failures in one turn that have not yet been acknowledged by recording a lesson, before a checkpoint may appear. |
+| `checkpointMinOccurrences` | `2` | Number of matching failures in one turn that have not yet been acknowledged by recording a lesson, before a checkpoint may appear. Minimum 1: with 1, the first unacknowledged uncovered failure can qualify. |
 | `checkpointWindowDays` | `30` | Rolling window used to count distinct sessions for cross-session checkpoints. |
 | `expireCandidateDays` | `45` | Days since a candidate was last updated before explicit cleanup may retire it as expired. Verified lessons are never affected. |
 | `archiveClosedDays` | `180` | Days since an entry was retired or superseded before explicit cleanup may archive it. |
@@ -210,6 +216,8 @@ All settings are optional fields on the `lessons` plugin row. The defaults are s
 ## 配置
 
 所有设置都是 `lessons` 插件配置行中的可选字段。默认值适用于常规使用。未知设置会被拒绝。
+
+除 `dataDir` 外，所有字段都可在 DSH 0.4 的设置页面中实时编辑：打开 **插件 → Lessons → 设置**。保存会把更改写入当前配置档案的 Cordis 补丁，并在下一次工具调用时生效，无需重新加载插件。`dataDir` 只在启动时读取，仍需在原始配置档案中设置。
 
 | 设置 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -222,7 +230,7 @@ All settings are optional fields on the `lessons` plugin row. The defaults are s
 | `maxRecallChars` | `1200` | 附加的召回指导的总字符数上限。 |
 | `recallMaxActualChars` | `240` | 从先前观察到的错误摘录中保留到提示里的最大字符数。设为 `0` 可省略该摘录。 |
 | `excludeTools` | `[]` | 从捕获和召回中排除的工具名称模式。支持 `*`。以 `lessons_` 开头的工具始终会被排除。 |
-| `checkpointMinOccurrences` | `2` | 检查点可能出现之前，单个回合中尚未通过记录经验确认的匹配失败次数。 |
+| `checkpointMinOccurrences` | `2` | 检查点可能出现之前，单个回合中尚未通过记录经验确认的匹配失败次数。最小值为 1：设为 1 时，首个未确认且未覆盖的失败即可触发。 |
 | `checkpointWindowDays` | `30` | 跨会话检查点统计不同会话数时使用的滚动窗口，单位为天。 |
 | `expireCandidateDays` | `45` | 候选经验自上次更新起经过多少天后，显式清理可将其作为过期项停用。已验证的经验永不受影响。 |
 | `archiveClosedDays` | `180` | 条目自停用或被取代起经过多少天后，显式清理可将其归档。 |
@@ -236,6 +244,7 @@ Lessons requests no operating-system permissions beyond those DSH already has. I
 - Local file access: Reads and writes only its configured `dataDir`. It does not execute subprocesses.
 - Agent tools and commands: Registers `lessons_search`, `lessons_record`, `/lessons`, `/lessons-review`, and `/lessons-prune` with DSH.
 - Local review interface: Registers the Lessons sidebar item and page. When DSH's optional `connection` service is available, it exposes `POST /api/lessons/rpc` for summary, list, get, approve, retire, record, update, cleanup preview/apply, and recent-incident actions.
+- Settings: Registers a settings page under the Lessons bundle on the Plugins page and, when DSH's settings service is available, writes changed live options to the active profile's Cordis patch through DSH's settings service.
 - No external services: The plugin has no analytics, remote telemetry, cloud sync, or outbound HTTP. Its browser page fetches only `/api/lessons/rpc` on the same DSH origin.
 
 By default, Lessons stores plain-text files under `%DSH_HOME%/lessons` (`~/.dsh/lessons` when `DSH_HOME` is unset):
@@ -261,6 +270,7 @@ The local store is readable by the operating-system account running DSH. The RPC
 - 本地文件访问：仅读写所配置的 `dataDir`。不执行子进程。
 - 智能体工具与命令：向 DSH 注册 `lessons_search`、`lessons_record`、`/lessons`、`/lessons-review` 和 `/lessons-prune`。
 - 本地审查界面：注册 Lessons 侧边栏项和页面。当 DSH 的可选 `connection` 服务可用时，它会提供 `POST /api/lessons/rpc`，用于汇总、列表、获取、批准、停用、记录、更新、清理预览与应用，以及近期事件等操作。
+- 设置：在插件页的 Lessons 条目下注册设置页面；当 DSH 的设置服务可用时，通过 DSH 的设置服务把更改后的实时选项写入当前配置档案的 Cordis 补丁。
 - 无外部服务：插件不含分析统计、远程遥测、云同步或出站 HTTP。其浏览器页面仅从同一 DSH 源获取 `/api/lessons/rpc`。
 
 默认情况下，Lessons 在 `%DSH_HOME%/lessons`（未设置 `DSH_HOME` 时为 `~/.dsh/lessons`）下存储纯文本文件：

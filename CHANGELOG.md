@@ -2,6 +2,22 @@
 
 All notable changes to Lessons are documented in this file.
 
+## [0.4.0] - 2026-12-28
+
+### Added
+
+- Registered a Lessons settings page under the Lessons bundle on the **Plugins** page (**Plugins → Lessons → Settings**), with localized English and Chinese labels. The form is keyed for both the npm package name and the short local-link bundle name. It is not added as a section in the main Settings dialog.
+- Added a Schemastery `Config` schema for the plugin row, with defaults, validation, and descriptions for every option.
+- Made capture, recall, checkpoint, recall-limit, cleanup-threshold, and excluded-tool settings live-editable without reloading the plugin.
+- Added atomic Save with stale-revision handling and Reset-to-defaults for overridden settings.
+- Lowered the minimum of `checkpointMinOccurrences` to 1 (default remains 2), allowing a checkpoint on the first unacknowledged uncovered failure.
+
+### Changed
+
+- `dataDir` remains a startup-only option and is not shown in the settings page.
+- Declared `@deepseek-ai/schemastery` as an optional peer dependency, provided by DSH 0.4.
+- Updated the README, plugin details, and implementation notes for the settings surface.
+
 ## [0.3.0] - 2026-12-27
 
 Compatibility update for DeepSeek Harness 0.4.

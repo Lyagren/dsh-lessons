@@ -7,6 +7,8 @@ export const name = 'lessons'
 
 export const inject = ['tools', 'commands']
 
+export { Config } from './src/config.js'
+
 export function apply(ctx, config) {
   return applyPlugin(ctx, config)
 }

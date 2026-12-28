@@ -9,6 +9,7 @@ window.__ModuleLoader__.load({
     const { useEffect, useRef, useState } = React
 
     const NS = 'lessons'
+    const PACKAGE = '@yimingng/dsh-lessons'
     const PANEL_ID = 'lessons'
     const RPC_PATH = '/api/lessons/rpc'
 
@@ -180,6 +181,56 @@ window.__ModuleLoader__.load({
         cleanup_report_title: 'Cleanup report',
         cleanup_preview_feedback: 'Cleanup preview is ready. Nothing has changed yet.',
         cleanup_applied_feedback: 'Cleanup applied: {expired} expired, {archived} archived.',
+        settings_title: 'Lessons settings',
+        settings_subtitle: 'Changes are saved to this profile and apply to new tool calls immediately.',
+        settings_group_behavior: 'Behavior',
+        settings_group_recall: 'Recall limits',
+        settings_group_checkpoints: 'Checkpoints',
+        settings_group_cleanup: 'Cleanup thresholds',
+        settings_group_tools: 'Excluded tools',
+        settings_capture: 'Capture tool failures',
+        settings_capture_hint: 'Record normalized failures from direct tool calls as incidents.',
+        settings_recall: 'Recall approved lessons',
+        settings_recall_hint: 'Attach matching approved lessons to failing tool results.',
+        settings_checkpoint: 'Review checkpoints',
+        settings_checkpoint_hint: 'Ask the agent to record a lesson when failures repeat.',
+        settings_show_candidates: 'Include candidate lessons',
+        settings_show_candidates_hint: 'Attach unapproved candidates too, marked as unverified hypotheses.',
+        settings_max_recall_entries: 'Maximum lessons per failure',
+        settings_max_recall_entries_hint: 'Integer, at least 1.',
+        settings_max_recall_chars: 'Maximum guidance characters',
+        settings_max_recall_chars_hint: 'Integer, at least 100.',
+        settings_recall_actual_chars: 'Maximum failure text characters',
+        settings_recall_actual_chars_hint: 'Integer, 0 or more. 0 omits captured failure text from recalls.',
+        settings_checkpoint_min_occurrences: 'Failures before a checkpoint',
+        settings_checkpoint_min_occurrences_hint: 'Integer, at least 1. With 1, an uncovered failure can trigger a checkpoint on its first attempt.',
+        settings_checkpoint_window_days: 'Cross-session window (days)',
+        settings_checkpoint_window_days_hint: 'Integer, at least 1.',
+        settings_expire_candidate_days: 'Expire candidates after (days)',
+        settings_expire_candidate_days_hint: 'Integer, 0 or more. Used only by manual cleanup.',
+        settings_archive_closed_days: 'Archive closed lessons after (days)',
+        settings_archive_closed_days_hint: 'Integer, 0 or more. Used only by manual cleanup.',
+        settings_stale_verified_days: 'Report stale verified lessons after (days)',
+        settings_stale_verified_days_hint: 'Integer, 0 or more. Review hint only; verified lessons are never retired automatically.',
+        settings_exclude_tools: 'Excluded tool patterns',
+        settings_exclude_tools_hint: 'One pattern per line or comma-separated. * is a wildcard. lessons_* tools are always excluded.',
+        settings_data_dir_note: 'The data directory (dataDir) is a startup setting in the profile configuration and is not editable here.',
+        settings_save: 'Save',
+        settings_saving: 'Saving…',
+        settings_reset: 'Reset to defaults',
+        settings_resetting: 'Resetting…',
+        settings_saved: 'Settings saved.',
+        settings_reset_done: 'Overrides cleared; settings now use the profile defaults.',
+        settings_unsaved: 'Unsaved changes',
+        settings_up_to_date: 'All changes saved',
+        settings_loading: 'Loading settings…',
+        settings_unavailable: 'Lessons settings are not available in this profile.',
+        settings_read_only: 'This profile does not accept settings writes.',
+        settings_refused: 'DSH refused the change.',
+        settings_failed: 'Could not save settings: {error}',
+        settings_reset_failed: 'Could not reset settings: {error}',
+        settings_invalid_int: 'Enter a whole number of at least {min}.',
+        settings_change_rejected: 'The latest values were reloaded.',
       },
       zh: {
         panel: 'Lessons',
@@ -348,6 +399,56 @@ window.__ModuleLoader__.load({
         cleanup_report_title: '清理报告',
         cleanup_preview_feedback: '清理预览已生成，尚未更改任何内容。',
         cleanup_applied_feedback: '清理已应用：过期 {expired} 条，归档 {archived} 条。',
+        settings_title: 'Lessons 设置',
+        settings_subtitle: '更改会保存到当前配置档案，并立即应用于之后的工具调用。',
+        settings_group_behavior: '行为',
+        settings_group_recall: '回忆上限',
+        settings_group_checkpoints: '检查点',
+        settings_group_cleanup: '清理阈值',
+        settings_group_tools: '排除的工具',
+        settings_capture: '捕获工具失败',
+        settings_capture_hint: '将直接工具调用的规范化失败记录为事件。',
+        settings_recall: '回忆已批准的经验',
+        settings_recall_hint: '把匹配的已批准经验附加到失败的工具结果中。',
+        settings_checkpoint: '复核检查点',
+        settings_checkpoint_hint: '当失败重复出现时，提示智能体记录一条经验。',
+        settings_show_candidates: '包含候选经验',
+        settings_show_candidates_hint: '同时附加未批准的候选经验，并标注为未验证的假设。',
+        settings_max_recall_entries: '每次失败附加的经验上限',
+        settings_max_recall_entries_hint: '整数，至少为 1。',
+        settings_max_recall_chars: '指导内容字符上限',
+        settings_max_recall_chars_hint: '整数，至少为 100。',
+        settings_recall_actual_chars: '失败文本字符上限',
+        settings_recall_actual_chars_hint: '整数，0 或更大；为 0 时回忆不附带捕获的失败文本。',
+        settings_checkpoint_min_occurrences: '触发检查点所需失败次数',
+        settings_checkpoint_min_occurrences_hint: '整数，至少为 1；设为 1 时，未覆盖的失败在首次尝试后即可触发检查点。',
+        settings_checkpoint_window_days: '跨会话窗口（天）',
+        settings_checkpoint_window_days_hint: '整数，至少为 1。',
+        settings_expire_candidate_days: '候选过期天数',
+        settings_expire_candidate_days_hint: '整数，0 或更大；仅用于手动清理。',
+        settings_archive_closed_days: '已关闭经验归档天数',
+        settings_archive_closed_days_hint: '整数，0 或更大；仅用于手动清理。',
+        settings_stale_verified_days: '已验证经验过期提示天数',
+        settings_stale_verified_days_hint: '整数，0 或更大；仅用于复核提示，已验证经验不会被自动停用。',
+        settings_exclude_tools: '排除的工具模式',
+        settings_exclude_tools_hint: '每行一个模式，或用逗号分隔。* 为通配符。lessons_* 工具始终会被排除。',
+        settings_data_dir_note: '数据目录（dataDir）是配置档案中的启动设置，不能在这里修改。',
+        settings_save: '保存',
+        settings_saving: '保存中…',
+        settings_reset: '恢复默认值',
+        settings_resetting: '重置中…',
+        settings_saved: '设置已保存。',
+        settings_reset_done: '已清除覆盖项，设置恢复为配置档案默认值。',
+        settings_unsaved: '有未保存的更改',
+        settings_up_to_date: '所有更改已保存',
+        settings_loading: '正在加载设置…',
+        settings_unavailable: '此配置档案中无法使用 Lessons 设置。',
+        settings_read_only: '此配置档案不接受设置写入。',
+        settings_refused: 'DSH 拒绝了此次更改。',
+        settings_failed: '无法保存设置：{error}',
+        settings_reset_failed: '无法重置设置：{error}',
+        settings_invalid_int: '请输入不小于 {min} 的整数。',
+        settings_change_rejected: '已重新加载最新值。',
       },
     }
 
@@ -460,6 +561,11 @@ window.__ModuleLoader__.load({
 .ls-check{display:flex;align-items:flex-start;gap:8px;font-size:13px;cursor:pointer;}
 .ls-check input{margin:3px 0 0;accent-color:var(--dsw-alias-brand-primary);}
 .ls-report{margin:0;padding:12px 14px;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;background:var(--dsw-alias-bg-layer-2);white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--dsw-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12px;line-height:1.65;}
+.ls-settings{display:flex;flex-direction:column;gap:16px;max-width:860px;color:var(--dsw-alias-label-primary);font-size:13px;line-height:1.5;}
+.ls-settings-groups{display:flex;flex-direction:column;gap:14px;}
+.ls-settings .ls-form-head{align-items:center;}
+.ls-settings .ls-check-copy{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.ls-settings button:focus-visible,.ls-settings input:focus-visible,.ls-settings select:focus-visible,.ls-settings textarea:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px;}
 @media(max-width:920px){.ls-split{grid-template-columns:minmax(0,1fr);}.ls-list-panel{max-height:none;}.ls-detail{position:static;}}
 @media(max-width:760px){.ls-shell{padding-left:16px;padding-right:16px;}.ls-form-grid{grid-template-columns:minmax(0,1fr);}.ls-kv{grid-template-columns:minmax(0,1fr);gap:1px;}.ls-kv dd{margin-bottom:6px;}}
 `
@@ -778,6 +884,209 @@ window.__ModuleLoader__.load({
               h('dt', null, t('stat_repeats')), h('dd', null, String(entry.stats.postRecallFailures ?? 0)),
               h('dt', null, t('stat_recoveries')), h('dd', null, String(entry.stats.postRecallRecoveries ?? 0)))) : null
         ))
+      )
+    }
+
+    const SETTINGS_BOOLEANS = [
+      ['capture', 'settings_capture', 'settings_capture_hint'],
+      ['recall', 'settings_recall', 'settings_recall_hint'],
+      ['checkpoint', 'settings_checkpoint', 'settings_checkpoint_hint'],
+      ['showCandidates', 'settings_show_candidates', 'settings_show_candidates_hint'],
+    ]
+    const SETTINGS_NUMBERS = [
+      { key: 'maxRecallEntries', min: 1, label: 'settings_max_recall_entries', hint: 'settings_max_recall_entries_hint' },
+      { key: 'maxRecallChars', min: 100, label: 'settings_max_recall_chars', hint: 'settings_max_recall_chars_hint' },
+      { key: 'recallMaxActualChars', min: 0, label: 'settings_recall_actual_chars', hint: 'settings_recall_actual_chars_hint' },
+      { key: 'checkpointMinOccurrences', min: 1, label: 'settings_checkpoint_min_occurrences', hint: 'settings_checkpoint_min_occurrences_hint' },
+      { key: 'checkpointWindowDays', min: 1, label: 'settings_checkpoint_window_days', hint: 'settings_checkpoint_window_days_hint' },
+      { key: 'expireCandidateDays', min: 0, label: 'settings_expire_candidate_days', hint: 'settings_expire_candidate_days_hint' },
+      { key: 'archiveClosedDays', min: 0, label: 'settings_archive_closed_days', hint: 'settings_archive_closed_days_hint' },
+      { key: 'staleVerifiedDays', min: 0, label: 'settings_stale_verified_days', hint: 'settings_stale_verified_days_hint' },
+    ]
+    const SETTINGS_GROUPS = [
+      { title: 'settings_group_behavior', booleans: ['capture', 'recall', 'checkpoint', 'showCandidates'] },
+      { title: 'settings_group_recall', numbers: ['maxRecallEntries', 'maxRecallChars', 'recallMaxActualChars'] },
+      { title: 'settings_group_checkpoints', numbers: ['checkpointMinOccurrences', 'checkpointWindowDays'] },
+      { title: 'settings_group_cleanup', numbers: ['expireCandidateDays', 'archiveClosedDays', 'staleVerifiedDays'] },
+      { title: 'settings_group_tools', tools: true },
+    ]
+
+    function settingsDraft(value) {
+      const source = value && typeof value === 'object' ? value : {}
+      const draft = {}
+      for (const [key] of SETTINGS_BOOLEANS) draft[key] = source[key] === true
+      for (const field of SETTINGS_NUMBERS) draft[field.key] = source[field.key] === undefined ? '' : String(source[field.key])
+      draft.excludeTools = Array.isArray(source.excludeTools) ? source.excludeTools.join('\n') : ''
+      return draft
+    }
+
+    function settingsToolList(text) {
+      const seen = new Set()
+      const tools = []
+      for (const raw of String(text ?? '').split(/[\n,]/)) {
+        const name = raw.trim()
+        if (!name || seen.has(name)) continue
+        seen.add(name)
+        tools.push(name)
+      }
+      return tools
+    }
+
+    function settingsChanges(draft, value) {
+      const source = value && typeof value === 'object' ? value : {}
+      const ops = []
+      let invalid = null
+      for (const [key] of SETTINGS_BOOLEANS) {
+        if (Boolean(draft[key]) !== Boolean(source[key])) ops.push({ op: 'set', path: [key], value: Boolean(draft[key]) })
+      }
+      for (const field of SETTINGS_NUMBERS) {
+        const raw = String(draft[field.key] ?? '').trim()
+        const number = raw === '' ? NaN : Number(raw)
+        if (!Number.isInteger(number) || number < field.min) {
+          if (String(source[field.key] ?? '') !== raw) invalid = field
+          continue
+        }
+        if (number !== source[field.key]) ops.push({ op: 'set', path: [field.key], value: number })
+      }
+      const tools = settingsToolList(draft.excludeTools)
+      const currentTools = Array.isArray(source.excludeTools) ? source.excludeTools : []
+      if (tools.length !== currentTools.length || tools.some((name, index) => name !== currentTools[index])) {
+        ops.push({ op: 'set', path: ['excludeTools'], value: tools })
+      }
+      return { ops, invalid }
+    }
+
+    function LessonsSettings(props) {
+      const fallbackT = (key, params) => params ? Object.entries(params).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), key) : key
+      const t = typeof props?.t === 'function' ? props.t : fallbackT
+      const form = props.form
+      const idPrefix = useRef(`ls-set-${Math.random().toString(36).slice(2, 10)}`).current
+      const [snapshot, setSnapshot] = useState(() => form.getSnapshot())
+      const [draft, setDraft] = useState(() => settingsDraft(snapshot.value))
+      const [seeded, setSeeded] = useState(snapshot.revision)
+      const [busy, setBusy] = useState(null)
+      const [feedback, setFeedback] = useState(null)
+
+      useEffect(() => form.subscribe(() => setSnapshot(form.getSnapshot())), [form])
+
+      useEffect(() => {
+        if (snapshot.status !== 'ready' || snapshot.revision === seeded) return
+        setDraft(settingsDraft(snapshot.value))
+        setSeeded(snapshot.revision)
+      }, [snapshot, seeded])
+
+      const ready = snapshot.status === 'ready'
+      const writable = ready && snapshot.writable !== false
+      const { ops, invalid } = ready ? settingsChanges(draft, snapshot.value) : { ops: [], invalid: null }
+      const dirty = ready && (invalid !== null || ops.length > 0)
+      const canReset = ready && writable && snapshot.user !== null && typeof snapshot.user === 'object'
+        && !Array.isArray(snapshot.user) && Object.keys(snapshot.user).length > 0
+
+      const update = (key, value) => setDraft(previous => ({ ...previous, [key]: value }))
+      const adopt = next => {
+        setSnapshot(next)
+        setDraft(settingsDraft(next.value))
+        setSeeded(next.revision)
+      }
+
+      async function save() {
+        if (!writable || busy !== null) return
+        if (invalid) {
+          setFeedback({ kind: 'error', text: t('settings_invalid_int', { min: invalid.min }) })
+          return
+        }
+        if (ops.length === 0) {
+          setFeedback({ kind: 'success', text: t('settings_up_to_date') })
+          return
+        }
+        setBusy('save')
+        setFeedback(null)
+        try {
+          const accepted = await form.mutate(ops, snapshot.revision)
+          adopt(form.getSnapshot())
+          setFeedback(accepted
+            ? { kind: 'success', text: t('settings_saved') }
+            : { kind: 'error', text: `${t('settings_refused')} ${t('settings_change_rejected')}` })
+        } catch (error) {
+          setFeedback({ kind: 'error', text: t('settings_failed', { error: describe(error) }) })
+        } finally {
+          setBusy(null)
+        }
+      }
+
+      async function reset() {
+        if (!canReset || busy !== null) return
+        const keys = Object.keys(snapshot.user)
+        setBusy('reset')
+        setFeedback(null)
+        try {
+          const accepted = await form.mutate(keys.map(key => ({ op: 'unset', path: [key] })), snapshot.revision)
+          adopt(form.getSnapshot())
+          setFeedback(accepted
+            ? { kind: 'success', text: t('settings_reset_done') }
+            : { kind: 'error', text: `${t('settings_refused')} ${t('settings_change_rejected')}` })
+        } catch (error) {
+          setFeedback({ kind: 'error', text: t('settings_reset_failed', { error: describe(error) }) })
+        } finally {
+          setBusy(null)
+        }
+      }
+
+      const renderBoolean = key => {
+        const spec = SETTINGS_BOOLEANS.find(item => item[0] === key)
+        return h('label', { key, className: 'ls-check ls-field-full' },
+          h('input', {
+            type: 'checkbox', checked: Boolean(draft[key]), disabled: !writable || busy !== null,
+            onChange: event => update(key, event.target.checked),
+          }),
+          h('span', { className: 'ls-check-copy' },
+            h('span', { className: 'ls-label' }, t(spec[1])),
+            h('span', { className: 'ls-hint' }, t(spec[2]))))
+      }
+      const renderNumber = field => h('div', { key: field.key, className: 'ls-field' },
+        h('label', { className: 'ls-label', htmlFor: `${idPrefix}-${field.key}` }, t(field.label)),
+        h('input', {
+          id: `${idPrefix}-${field.key}`, className: 'ls-input', type: 'number', min: field.min, step: 1,
+          value: draft[field.key], disabled: !writable || busy !== null,
+          onChange: event => update(field.key, event.target.value),
+        }),
+        h('p', { className: 'ls-hint' }, t(field.hint)))
+      const renderTools = () => h('div', { key: 'excludeTools', className: 'ls-field ls-field-full' },
+        h('label', { className: 'ls-label', htmlFor: `${idPrefix}-excludeTools` }, t('settings_exclude_tools')),
+        h('textarea', {
+          id: `${idPrefix}-excludeTools`, className: 'ls-textarea', rows: 3,
+          value: draft.excludeTools, disabled: !writable || busy !== null,
+          onChange: event => update('excludeTools', event.target.value),
+        }),
+        h('p', { className: 'ls-hint' }, t('settings_exclude_tools_hint')))
+
+      const groups = SETTINGS_GROUPS.map(group => h('div', { key: group.title, className: 'ls-panel' },
+        h('h3', { className: 'ls-panel-title' }, t(group.title)),
+        h('div', { className: 'ls-form-grid' },
+          ...(group.booleans ?? []).map(renderBoolean),
+          ...(group.numbers ?? []).map(key => renderNumber(SETTINGS_NUMBERS.find(item => item.key === key))),
+          ...(group.tools ? [renderTools()] : []))))
+
+      return h('div', { className: 'ls-settings' },
+        h('style', null, CSS),
+        h('div', { className: 'ls-form-head' },
+          h('div', null,
+            h('h2', { className: 'ls-form-title' }, t('settings_title')),
+            h('p', { className: 'ls-form-subtitle' }, t('settings_subtitle'))),
+          h('div', { className: 'ls-actions' },
+            h('button', { type: 'button', className: 'ls-btn', onClick: () => void reset(), disabled: !canReset || busy !== null },
+              busy === 'reset' ? t('settings_resetting') : t('settings_reset')),
+            h('button', { type: 'button', className: 'ls-btn ls-btn-primary', onClick: () => void save(), disabled: !writable || !dirty || busy !== null },
+              busy === 'save' ? t('settings_saving') : t('settings_save')))),
+        h('p', { className: 'ls-hint', role: 'status' },
+          !ready ? '' : !writable ? t('settings_read_only') : dirty ? t('settings_unsaved') : t('settings_up_to_date')),
+        feedback ? h('div', { className: `ls-feedback ls-feedback-${feedback.kind}`, role: feedback.kind === 'error' ? 'alert' : 'status' },
+          h('span', null, feedback.text),
+          h('button', { type: 'button', className: 'ls-feedback-close', 'aria-label': t('feedback_dismiss'), onClick: () => setFeedback(null) }, '×')) : null,
+        !ready
+          ? h('p', { className: 'ls-muted' }, t(snapshot.status === 'loading' ? 'settings_loading' : 'settings_unavailable'))
+          : h('div', { className: 'ls-settings-groups' }, groups,
+            h('p', { className: 'ls-hint' }, t('settings_data_dir_note')))
       )
     }
 
@@ -1340,6 +1649,20 @@ window.__ModuleLoader__.load({
           key: PANEL_ID,
           locale: NS,
         }, LessonsPage))
+        ctx.inject(['configForms'], (settingsCtx) => {
+          const form = settingsCtx.configForms.get('lessons')
+          // DSH keys this slot by the bundle's name as the profile lists it. A
+          // registry install uses the package name; local link installs made
+          // under the short name use `lessons`.
+          for (const key of [PACKAGE, 'lessons']) {
+            settingsCtx.slots.inject('plugins.bundle.config', () => settingsCtx.slots.register({
+              name: 'plugins.bundle.config',
+              key,
+              locale: NS,
+              inject: () => ({ form }),
+            }, LessonsSettings))
+          }
+        })
       },
     }
   },

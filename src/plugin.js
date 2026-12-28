@@ -112,25 +112,38 @@ export function apply(ctx, rawConfig = {}) {
   }
   const store = new LessonsStore(settings.dataDir, { onWarning: warn }).init()
   const tracker = new IncidentTracker()
-  const incidentWindow = settings.capture && settings.checkpoint
-    ? new IncidentWindow({ windowDays: settings.checkpointWindowDays })
-    : undefined
-  if (incidentWindow) {
-    try {
-      incidentWindow.preload([
-        join(settings.dataDir, 'incidents.jsonl.1'),
-        join(settings.dataDir, 'incidents.jsonl'),
-      ], { now: Date.now() })
-    } catch (error) {
-      warn(error)
+  let incidentWindow
+  let incidentWindowDays
+  // Build the cross-session window lazily and rebuild it when its live window
+  // setting changes, so the settings form can enable or resize it at runtime.
+  const getIncidentWindow = () => {
+    const days = settings.checkpointWindowDays
+    if (!incidentWindow || incidentWindowDays !== days) {
+      incidentWindow = new IncidentWindow({ windowDays: days })
+      try {
+        incidentWindow.preload([
+          join(settings.dataDir, 'incidents.jsonl.1'),
+          join(settings.dataDir, 'incidents.jsonl'),
+        ], { now: Date.now() })
+      } catch (error) {
+        warn(error)
+      }
+      incidentWindowDays = days
     }
+    return incidentWindow
   }
-  const excludePatterns = settings.excludeTools.map(wildcardToRegExp)
   for (const diagnostic of store.diagnostics) console.warn(`[lessons] skipped ${diagnostic}`)
   registerLessonsRpc(ctx, { store, settings })
+  // The plugin ships its own settings page; tell DSH not to synthesize one.
+  if (typeof ctx.inject === 'function') {
+    ctx.inject(['settings'], (settingsCtx) => {
+      settingsCtx.effect(() => settingsCtx.settings.configure({ auto: false }, ctx.fiber),
+        'lessons: settings page policy')
+    })
+  }
 
   const isExcludedTool = name => String(name).startsWith('lessons_')
-    || excludePatterns.some(pattern => pattern.test(name))
+    || settings.excludeTools.map(wildcardToRegExp).some(pattern => pattern.test(name))
 
   const workspaceOf = agent => {
     try {
@@ -365,113 +378,112 @@ export function apply(ctx, rawConfig = {}) {
   })
 
   // ---- Capture -------------------------------------------------------------
-  if (settings.capture) {
-    ctx.on('tools/result', (exec, result) => {
+  // Listeners stay registered for the life of the plugin and check their live
+  // settings on every event, so Settings changes apply without a reload.
+  ctx.on('tools/result', (exec, result) => {
+    try {
+      if (!settings.capture) return
+      if (!exec.agent || exec.parent !== undefined || isExcludedTool(exec.name)) return
+      const argsKey = canonicalJson(exec.arguments)
+      const failure = detectToolFailure(result, exec.name)
+      if (!failure) {
+        for (const id of tracker.observeSuccess(exec.agent, exec.name, argsKey)) {
+          void store.recordPostRecallRecovery(id)
+        }
+        return
+      }
+      const { code } = failure
+      if (isIgnoredErrorCode(code)) return
+      const normalized = normalizeError(failure.text, { maxChars: 500 })
+      const at = new Date().toISOString()
+      const callId = callIdOf(exec, result)
+      const postRecallFailures = tracker.observeFailure(exec.agent, {
+        callId,
+        tool: exec.name,
+        argsKey,
+        signature: normalized.text,
+        fingerprint: normalized.fingerprint,
+        code,
+        source: failure.source,
+        at,
+      })
+      for (const id of postRecallFailures) void store.recordPostRecallFailure(id)
       try {
-        if (!exec.agent || exec.parent !== undefined || isExcludedTool(exec.name)) return
-        const argsKey = canonicalJson(exec.arguments)
-        const failure = detectToolFailure(result, exec.name)
-        if (!failure) {
-          for (const id of tracker.observeSuccess(exec.agent, exec.name, argsKey)) {
-            void store.recordPostRecallRecovery(id)
-          }
-          return
-        }
-        const { code } = failure
-        if (isIgnoredErrorCode(code)) return
-        const normalized = normalizeError(failure.text, { maxChars: 500 })
-        const at = new Date().toISOString()
-        const callId = callIdOf(exec, result)
-        const postRecallFailures = tracker.observeFailure(exec.agent, {
-          callId,
+        const incident = {
+          timestamp: at,
+          sessionId: String(exec.agent.id),
+          callId: callId ?? null,
           tool: exec.name,
-          argsKey,
-          signature: normalized.text,
-          fingerprint: normalized.fingerprint,
-          code,
+          code: code ?? null,
           source: failure.source,
-          at,
-        })
-        for (const id of postRecallFailures) void store.recordPostRecallFailure(id)
-        try {
-          const incident = {
-            timestamp: at,
-            sessionId: String(exec.agent.id),
-            callId: callId ?? null,
-            tool: exec.name,
-            code: code ?? null,
-            source: failure.source,
-            fingerprint: normalized.fingerprint,
-            signature: normalized.text,
-          }
-          store.appendIncident(incident)
-          incidentWindow?.observe(incident, { now: Date.parse(at) })
-        } catch (error) {
-          warn(error)
+          fingerprint: normalized.fingerprint,
+          signature: normalized.text,
         }
+        store.appendIncident(incident)
+        if (settings.checkpoint) getIncidentWindow().observe(incident, { now: Date.parse(at) })
       } catch (error) {
         warn(error)
       }
-    })
-  }
+    } catch (error) {
+      warn(error)
+    }
+  })
 
   // ---- Automatic recall of verified lessons --------------------------------
-  if (settings.recall) {
-    ctx.on('tools/post-execute', async (exec, result, next) => {
-      const downstream = await next()
-      try {
-        if (!exec.agent || exec.parent !== undefined || isExcludedTool(exec.name)) return downstream
-        const failure = detectToolFailure(result, exec.name)
-        if (!failure || isIgnoredErrorCode(failure.code)) return downstream
-        const normalized = normalizeError(failure.text, { maxChars: 4000 })
-        const cwd = workspaceOf(exec.agent)
-        const matches = matchEntries(store.list(), {
-          tool: exec.name, text: normalized.text, code: failure.code,
-        }, {
-          max: settings.maxRecallEntries,
-          cwd,
-          includeCandidates: settings.showCandidates,
-        })
-        const messages = []
-        const delivered = []
-        const callId = callIdOf(exec, result)
-        for (const entry of matches) {
-          if (!tracker.shouldInject(exec.agent, entry.id)) continue
-          tracker.markInjected(exec.agent, entry.id, exec.name, normalized.fingerprint, entry.status === 'verified', callId)
-          messages.push(notice(formatRecall(entry, {
-            maxChars: settings.maxRecallChars,
-            maxActualChars: settings.recallMaxActualChars,
-          }), `${entry.id} hint`))
-          if (entry.status === 'verified') delivered.push(entry.id)
-        }
-        if (messages.length === 0) return downstream
-        const at = new Date().toISOString()
-        for (const id of delivered) await store.recordRecallDelivery(id, at)
-        return { ...downstream, additionalContexts: [...messages, ...(downstream.additionalContexts ?? [])] }
-      } catch (error) {
-        warn(error)
-        return downstream
+  ctx.on('tools/post-execute', async (exec, result, next) => {
+    const downstream = await next()
+    try {
+      if (!settings.recall) return downstream
+      if (!exec.agent || exec.parent !== undefined || isExcludedTool(exec.name)) return downstream
+      const failure = detectToolFailure(result, exec.name)
+      if (!failure || isIgnoredErrorCode(failure.code)) return downstream
+      const normalized = normalizeError(failure.text, { maxChars: 4000 })
+      const cwd = workspaceOf(exec.agent)
+      const matches = matchEntries(store.list(), {
+        tool: exec.name, text: normalized.text, code: failure.code,
+      }, {
+        max: settings.maxRecallEntries,
+        cwd,
+        includeCandidates: settings.showCandidates,
+      })
+      const messages = []
+      const delivered = []
+      const callId = callIdOf(exec, result)
+      for (const entry of matches) {
+        if (!tracker.shouldInject(exec.agent, entry.id)) continue
+        tracker.markInjected(exec.agent, entry.id, exec.name, normalized.fingerprint, entry.status === 'verified', callId)
+        messages.push(notice(formatRecall(entry, {
+          maxChars: settings.maxRecallChars,
+          maxActualChars: settings.recallMaxActualChars,
+        }), `${entry.id} hint`))
+        if (entry.status === 'verified') delivered.push(entry.id)
       }
-    })
-  }
+      if (messages.length === 0) return downstream
+      const at = new Date().toISOString()
+      for (const id of delivered) await store.recordRecallDelivery(id, at)
+      return { ...downstream, additionalContexts: [...messages, ...(downstream.additionalContexts ?? [])] }
+    } catch (error) {
+      warn(error)
+      return downstream
+    }
+  })
 
   // ---- Learning checkpoint and per-turn hint reset --------------------------
-  if (settings.capture && settings.checkpoint) {
-    ctx.on('agent/turn-stopping', ({ agent, turn }) => {
-      try {
-        const failures = tracker.claimCheckpoint(agent, turn, {
-          now: Date.now(),
-          minOccurrences: settings.checkpointMinOccurrences,
-          isCovered: failure => store.coversIncident(failure),
-          sessionCount: (tool, fingerprint, at) => incidentWindow?.sessionCount(tool, fingerprint, { now: at }) ?? 0,
-        })
-        if (!failures) return
-        agent.steer(notice(formatCheckpoint(failures), `review ${failures.length} failure${failures.length === 1 ? '' : 's'}`))
-      } catch (error) {
-        warn(error)
-      }
-    })
-  }
+  ctx.on('agent/turn-stopping', ({ agent, turn }) => {
+    try {
+      if (!settings.capture || !settings.checkpoint) return
+      const failures = tracker.claimCheckpoint(agent, turn, {
+        now: Date.now(),
+        minOccurrences: settings.checkpointMinOccurrences,
+        isCovered: failure => store.coversIncident(failure),
+        sessionCount: (tool, fingerprint, at) => getIncidentWindow().sessionCount(tool, fingerprint, { now: at }),
+      })
+      if (!failures) return
+      agent.steer(notice(formatCheckpoint(failures), `review ${failures.length} failure${failures.length === 1 ? '' : 's'}`))
+    } catch (error) {
+      warn(error)
+    }
+  })
 
   ctx.on('agent/pre-step', ({ agent, messages }, next) => {
     if (messages.some(message => message?.source?.kind === 'user')) tracker.onUserMessage(agent)
