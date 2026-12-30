@@ -8,7 +8,7 @@ Catalog category: Memory & Context, Long-term memory (`memory`).
 
 Lessons（经验教训）是 DeepSeek Harness（DSH）的插件，用于记录工具调用中的失败，并在出现匹配的失败时召回已批准的指导。经验数据保存在本地。插件唯一的库依赖是 DSH 提供的 Schemastery 配置模式包；无需构建步骤，也没有安装脚本。
 
-Lessons 采用事件驱动方式：它只响应 DSH 事件、插件启动，以及你主动执行的命令或界面操作，不会轮询、调度任务或在后台运行智能体。
+Lessons 采用事件驱动方式：它只响应 DSH 事件、插件启动，以及你主动执行的命令或界面操作，不会轮询、调度任务或在后台运行 Agent。
 
 目录分类：记忆与上下文（Memory & Context），长期记忆（`memory`）。
 
@@ -31,7 +31,7 @@ Lessons 采用事件驱动方式：它只响应 DSH 事件、插件启动，以�
 | 支持的配置档案 | `web` |
 | DSH 兼容性 | `^0.4.0-rc.1`；已在 Windows 上使用 DSH `0.4.0-rc.1` 测试 |
 | 运行时 | 使用 DSH 自带的 Node 运行时。唯一的库依赖是 DSH 提供的 Schemastery 配置模式包（`^3.21.0`）；不包含原生扩展、构建步骤或安装脚本。 |
-| 权限 | 注册智能体工具和斜杠命令；观察智能体直接发起的工具调用及其结果；读写所配置的本地数据目录；提供本地 Lessons 页面和 RPC 端点（`/api/lessons/rpc`）。 |
+| 权限 | 注册 Agent 工具和斜杠命令；观察 Agent 直接发起的工具调用及其结果；读写所配置的本地数据目录；提供本地 Lessons 页面和 RPC 端点（`/api/lessons/rpc`）。 |
 | 网络与外部服务 | 无。插件不访问外部服务，也不包含分析统计或远程遥测。浏览器页面仅向同一 DSH 源（origin）下的 `/api/lessons/rpc` 发起请求。 |
 | 数据位置 | `%DSH_HOME%/lessons`；未设置 `DSH_HOME` 时为 `~/.dsh/lessons`。纯本地文件，可通过 `dataDir` 配置。 |
 | 许可证 | [Apache License 2.0](LICENSE)，署名信息见 [NOTICE](NOTICE) |
@@ -50,10 +50,10 @@ Lessons does not edit the system prompt. Recall guidance is attached to a failin
 ## 工作原理
 
 - 启动时，Lessons 读取本地存储并重建 `Lessons.md`。
-- 智能体直接发起的工具调用结束时，Lessons 会检查其结果。启用 `capture` 后，它会将失败规范化并追加到事件日志。重试成功后，待处理的失败记录会被清除；后续结果还会更新召回结果计数器。
+- Agent 直接发起的工具调用结束时，Lessons 会检查其结果。启用 `capture` 后，它会将失败规范化并追加到事件日志。重试成功后，待处理的失败记录会被清除；后续结果还会更新召回结果计数器。
 - 直接调用的工具失败且启用 `recall` 时，Lessons 会将失败与已存储的经验进行匹配，并可将匹配的指导附加到该工具结果中。默认只附加已批准的经验；未批准的候选经验仅在启用 `showCandidates` 时使用，且只作为假设。
-- 回合停止时，如果 `capture` 和 `checkpoint` 均已启用，Lessons 可以向智能体发送一条引导通知，提醒它检查失败并记录可复用的经验。仅当满足已配置的重复次数、跨会话再次出现或召回后再次出现中的任一条件时，才会发送该通知。
-- 只有在智能体或你主动调用时，智能体工具、斜杠命令和 Lessons 页面才会执行相应操作；清理从不自动运行。
+- 回合停止时，如果 `capture` 和 `checkpoint` 均已启用，Lessons 可以向 Agent 发送一条引导通知，提醒它检查失败并记录可复用的经验。仅当满足已配置的重复次数、跨会话再次出现或召回后再次出现中的任一条件时，才会发送该通知。
+- 只有在 Agent 或你主动调用时，Agent 工具、斜杠命令和 Lessons 页面才会执行相应操作；清理从不自动运行。
 - 当 DSH 提供插件页时，Lessons 会在插件页 Lessons 条目的**设置**标签页中添加设置表单（**插件 → Lessons → 设置**）。表单用于编辑“配置”一节列出的实时选项；`dataDir` 仍保留在配置档案中，只在启动时读取，不会出现在表单里。Lessons 不会在主“设置”对话框中添加分区。
 
 Lessons 不会修改系统提示词。召回指导会附加到失败的工具结果中，检查点通知则通过 DSH 的回合停止机制发送。
@@ -92,7 +92,7 @@ Only Windows has been tested. Other operating systems rely on Node built-ins and
 ## 环境要求与兼容性
 
 - DSH `^0.4.0-rc.1`，已在 Windows 上使用 DSH `0.4.0-rc.1` 测试。
-- `web` 配置档案提供 DSH Web 客户端和 Lessons 页面。智能体工具与斜杠命令的注册不依赖浏览器 RPC 路由。
+- `web` 配置档案提供 DSH Web 客户端和 Lessons 页面。Agent 工具与斜杠命令的注册不依赖浏览器 RPC 路由。
 - DSH 提供 Node 运行时，其 Web 客户端提供 `react`。
 - 设置页面使用 DSH 内置的 `@deepseek-ai/schemastery` 包（`^3.21.0`），并以可选对等依赖声明。即使 DSH 的可选设置服务不可用，插件仍可正常运行，只是不会显示设置页面。
 
@@ -166,7 +166,7 @@ Open Lessons from the sidebar to view summary counts, filter by status or scope,
 
 ## 使用
 
-### 智能体工具
+### Agent 工具
 
 | 工具 | 用途 |
 | --- | --- |
@@ -266,9 +266,9 @@ The local store is readable by the operating-system account running DSH. The RPC
 
 Lessons 不请求 DSH 已有操作系统权限之外的任何权限。其运行时行为如下：
 
-- 工具观察：监听智能体直接发起的工具调用的结果和错误，以便捕获事件并附加匹配的指导。嵌套的子工具调用、`lessons_*` 工具以及配置的 `excludeTools` 模式会被忽略。
+- 工具观察：监听 Agent 直接发起的工具调用的结果和错误，以便捕获事件并附加匹配的指导。嵌套的子工具调用、`lessons_*` 工具以及配置的 `excludeTools` 模式会被忽略。
 - 本地文件访问：仅读写所配置的 `dataDir`，不启动子进程。
-- 智能体工具与命令：向 DSH 注册 `lessons_search`、`lessons_record`、`/lessons`、`/lessons-review` 和 `/lessons-prune`。
+- Agent 工具与命令：向 DSH 注册 `lessons_search`、`lessons_record`、`/lessons`、`/lessons-review` 和 `/lessons-prune`。
 - 本地审查界面：注册 Lessons 侧边栏入口和页面。当 DSH 的可选 `connection` 服务可用时，提供 `POST /api/lessons/rpc`，用于汇总、列表、获取、批准、停用、记录、更新、清理预览与执行，以及近期事件等操作。
 - 设置：在插件页的 Lessons 条目下提供设置表单；当 DSH 的设置服务可用时，通过该服务把更改后的实时选项写入当前配置档案的 Cordis 补丁。
 - 无外部服务：插件不含分析统计、远程遥测、云同步或出站 HTTP。其浏览器页面仅请求同一 DSH 源下的 `/api/lessons/rpc`。
