@@ -60,10 +60,12 @@ Lessons 不会修改系统提示词。召回指导会附加到失败的工具结
 
 ## Measured comparison (DeepSeek V4.1 1017)
 
-Measured with the same model and prompt task (`Run dotnet test MyProject.Tests\MyProject.Tests.csproj`). Standard mode runs with Lessons off; plugin mode runs with Lessons on:
+The failure scenarios below use the same model and prompt task (`Run dotnet test MyProject.Tests\MyProject.Tests.csproj`). In each pair, the baseline runs with the Lessons plugin off and the comparison runs with it on. The no-error case shows that usage does not increase when no failure occurs:
 
-| Scenario | State | Relative cost (plugin off = 100%) | Delta |
+| Scenario | State | Relative cost (baseline = 100%) | Delta |
 | :--- | :--- | ---: | ---: |
+| No-error task | Plugin off (baseline) | 100% | - |
+| | Plugin on | 100% | 0% |
 | First encounter (cold) | Plugin off (baseline) | 100% | - |
 | | Plugin on | 121% | +21% |
 | Second and later encounters (warm) | Plugin off (baseline) | 100% | - |
@@ -71,10 +73,12 @@ Measured with the same model and prompt task (`Run dotnet test MyProject.Tests\M
 
 ## 实测对比（DeepSeek V4.1 1017）
 
-以下数据来自同一模型、同一提示词任务（`Run dotnet test MyProject.Tests\MyProject.Tests.csproj`）的实测。标准模式关闭 Lessons，插件模式开启 Lessons：
+以下失败场景使用同一模型和同一提示词任务（`Run dotnet test MyProject.Tests\MyProject.Tests.csproj`）。每组中，基线关闭 Lessons 插件，对比组开启插件。无错误场景表明，没有失败发生时，插件不会增加用量：
 
-| 场景 | 状态 | 相对成本（插件关闭 = 100%） | 变化 |
+| 场景 | 状态 | 相对成本（基线 = 100%） | 变化 |
 | :--- | :--- | ---: | ---: |
+| 无错误任务 | 插件关闭（基线） | 100% | - |
+| | 插件开启 | 100% | 0% |
 | 首次遇到（冷启动） | 插件关闭（基线） | 100% | - |
 | | 插件开启 | 121% | +21% |
 | 第二次及以后遇到（热） | 插件关闭（基线） | 100% | - |
