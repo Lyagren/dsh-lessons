@@ -2,6 +2,14 @@
 
 All notable changes to Lessons are documented in this file.
 
+## [0.5.0] - 2026-12-31
+
+### Changed
+
+- `lessons_record` accepts either one short string or an array of short strings for its list fields (`tools`, `codes`, `stepsToReproduce`, `fix`, `failedAttempts`, `nextTime`, `prevention`, and `evidence`), matching the store's existing normalization. `callIds` remains an array of strings.
+- Clarified list-field input guidance in the tool schema, checkpoint notice, and lessons skill.
+- Added regression tests for single-string and array record inputs, preview matching, and invalid values.
+
 ## [0.4.0] - 2026-12-28
 
 ### Added

@@ -39,8 +39,8 @@ export function jaccard(a, b) {
 }
 
 export function normalizedTools(tools) {
-  if (!Array.isArray(tools)) return []
-  return [...new Set(tools.filter(value => typeof value === 'string').map(value => value.trim().toLowerCase()).filter(Boolean))].sort()
+  const values = typeof tools === 'string' ? [tools] : Array.isArray(tools) ? tools : []
+  return [...new Set(values.filter(value => typeof value === 'string').map(value => value.trim().toLowerCase()).filter(Boolean))].sort()
 }
 
 export function toolsOverlap(a, b) {

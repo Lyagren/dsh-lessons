@@ -16,6 +16,10 @@ import { registerLessonsRpc } from './rpc.js'
 
 const MESSAGE_SOURCE = 'lessons'
 const NULLABLE_STRING = { oneOf: [{ type: 'string' }, { type: 'null' }] }
+const stringList = description => ({
+  oneOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }],
+  description: `One short string or an array of short strings: ${description}`,
+})
 const RECORD_SAVED_SCHEMA = {
   type: 'object',
   properties: {
@@ -172,17 +176,17 @@ export function apply(ctx, rawConfig = {}) {
     environment: { type: 'string', description: 'OS and versions relevant to the failure.' },
     context: { type: 'string', description: 'What was being attempted and what triggered the error.' },
     signature: { type: 'string', description: 'Distinctive stable error code or phrase. Omit variable parts such as line numbers, IDs, timestamps, and temporary paths.' },
-    tools: { type: 'array', items: { type: 'string' }, description: 'Tool names this lesson applies to, such as pwsh or edit. Strongly recommended to prevent false matches.' },
-    codes: { type: 'array', items: { type: 'string' }, description: 'Structured error codes this lesson applies to, when known.' },
-    stepsToReproduce: { type: 'array', items: { type: 'string' }, description: 'Minimal ordered actions that trigger the failure; use one short line for a simple command error.' },
+    tools: stringList('tool names this lesson applies to, such as pwsh or edit. Strongly recommended to prevent false matches.'),
+    codes: stringList('structured error codes this lesson applies to, when known.'),
+    stepsToReproduce: stringList('minimal ordered actions that trigger the failure; use one short line for a simple command error.'),
     expectedResult: { type: 'string', description: 'One short line describing what should have happened.' },
     actualResult: { type: 'string', description: 'One short line describing the observed error or wrong output.' },
     rootCause: { type: 'string', description: 'Confirmed cause supported by evidence, never a guess. One short line.' },
-    fix: { type: 'array', items: { type: 'string' }, description: 'Ordered steps or exact commands that resolved the error.' },
-    failedAttempts: { type: 'array', items: { type: 'string' }, description: 'Approaches that did not work, so they are not repeated.' },
-    nextTime: { type: 'array', items: { type: 'string' }, description: 'Direct instructions for the next encounter, one short line each.' },
-    prevention: { type: 'array', items: { type: 'string' }, description: 'Short checks that prevent the error entirely. Included in recall hints when present.' },
-    evidence: { type: 'array', items: { type: 'string' }, description: 'Observed result that verified the fix, such as a passing command or successful rerun.' },
+    fix: stringList('ordered steps or exact commands that resolved the error.'),
+    failedAttempts: stringList('approaches that did not work, so they are not repeated.'),
+    nextTime: stringList('direct instructions for the next encounter, one short line each.'),
+    prevention: stringList('short checks that prevent the error entirely. Included in recall hints when present.'),
+    evidence: stringList('observed result that verified the fix, such as a passing command or successful rerun.'),
     confirmNew: { type: 'boolean', description: 'Set true only after reviewing candidates and confirming this is a distinct issue. Bypasses only the fuzzy duplicate gate.' },
     callIds: { type: 'array', items: { type: 'string' }, description: 'Optional failing call IDs from this turn that this lesson acknowledges; links their specific incident fingerprints.' },
   }
@@ -219,7 +223,7 @@ export function apply(ctx, rawConfig = {}) {
 
   ctx.tools.register({
     name: 'lessons_record',
-    description: 'Record a verified reusable lesson; search first with lessons_search. Never record a guess. Returns JSON: ok:true with action created/updated/revision_pending means saved; ok:true with action blocked_duplicate means nothing was saved—review candidates, then retry with the right id or confirmNew:true if distinct; ok:false with action error means fix the request before retrying. Approval enables automatic recall only.',
+    description: 'Record a verified reusable lesson; search first with lessons_search. Never record a guess. List fields accept one short string or an array of short strings; callIds must be an array. Returns JSON: ok:true with action created/updated/revision_pending means saved; ok:true with action blocked_duplicate means nothing was saved—review candidates, then retry with the right id or confirmNew:true if distinct; ok:false with action error means fix the request before retrying. Approval enables automatic recall only.',
     parameters: {
       type: 'object',
       properties: recordParameters,
@@ -238,10 +242,10 @@ export function apply(ctx, rawConfig = {}) {
         }
         const explicitCallIds = normalizedCallIds(args.callIds)
         const agent = exec.agent
-        const draftTools = Array.isArray(args.tools) ? args.tools.filter(value => typeof value === 'string') : []
+        const draftTools = normalizedTools(args.tools)
         const preview = tracker.pendingMatches(agent, {
           callIds: explicitCallIds.length > 0 ? explicitCallIds : undefined,
-          tools: normalizedTools(draftTools),
+          tools: draftTools,
           signature: normalizeSignature(args.signature),
         })
         const outcome = await store.recordCandidate({

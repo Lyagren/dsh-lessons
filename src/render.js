@@ -112,7 +112,7 @@ export function formatCheckpoint(failures, { maxItems = 5 } = {}) {
     ...items,
     '',
   ]
-  const recordUncovered = 'If, and only if, you confirmed the root cause and verified the fix with an observed successful result, record the reusable lesson now with lessons_record. Write it as a compact bug report: stepsToReproduce (numbered actions that trigger the problem), expectedResult, actualResult, rootCause, fix, failedAttempts, nextTime, prevention, and evidence from the observed successful result. It is saved as a candidate until the user approves it with /lessons-review approve.'
+  const recordUncovered = 'If, and only if, you confirmed the root cause and verified the fix with an observed successful result, record the reusable lesson now with lessons_record. Write it as a compact bug report: stepsToReproduce (numbered actions that trigger the problem), expectedResult, actualResult, rootCause, fix, failedAttempts, nextTime, prevention, and evidence from the observed successful result. List fields accept one short string or an array of short strings. It is saved as a candidate until the user approves it with /lessons-review approve.'
   if (recalledEntryIds.length === 0) {
     lines.push(`The raw incident is already recorded for later review. ${recordUncovered}`)
   } else {

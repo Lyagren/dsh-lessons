@@ -1,6 +1,6 @@
 {
   "name": "@yimingng/dsh-lessons",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Captures tool failures, recalls approved lessons, and opens a dedicated Lessons page for review, incidents, and cleanup.",
   "publishConfig": {
     "access": "public"
@@ -27,6 +27,9 @@
     "debugging"
   ],
   "type": "module",
+  "scripts": {
+    "test": "node --test --test-isolation=none"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
